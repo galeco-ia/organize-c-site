@@ -43,3 +43,51 @@ def test_titulo_e_estilo_novos(page_at):
     assert page.title() == "Organize-c | Sua empresa em ordem"
     assert page.locator('link[rel=stylesheet][href="css/site.css"]').count() == 1
     assert page.locator("header.topo nav a[href='#servicos']").count() == 1
+
+
+def _visivel(page, sel):
+    return page.evaluate(
+        """s=>[...document.querySelectorAll(s)].map(e=>{const c=getComputedStyle(e),r=e.getBoundingClientRect();
+        let o=1,n=e;while(n&&n.nodeType===1){o*=+getComputedStyle(n).opacity;n=n.parentElement}
+        return c.visibility!=='hidden'&&c.display!=='none'&&r.width>0&&r.height>0&&o>0.95})""",
+        sel,
+    )
+
+
+def _fim_da_abertura(page):
+    page.evaluate("""()=>{const s=document.getElementById('inicio');
+      scrollTo(0,s.offsetTop+s.offsetHeight-innerHeight-2)}""")
+    page.wait_for_timeout(700)
+
+
+def test_abertura_termina_organizada(page_at):
+    for w in (1280, 390):
+        page = page_at(w)
+        _fim_da_abertura(page)
+        assert _visivel(page, "#h-ordem") == [True], w
+        assert _visivel(page, "#mesa .t") == [True] * 6, w
+
+
+def test_abertura_comeca_baguncada(page_at):
+    page = page_at(1280)
+    assert _visivel(page, "#h-bagunca") == [True]
+    assert _visivel(page, "#mesa .m") == [True] * 6
+
+
+def test_movimento_reduzido(page_at):
+    page = page_at(390, reduced=True)
+    assert _visivel(page, "#h-ordem") == [True]
+    assert _visivel(page, "#mesa .t") == [True] * 6
+
+
+def test_sem_js(page_at):
+    page = page_at(390, js=False)
+    assert _visivel(page, "#mesa .t") == [True] * 6
+    assert _visivel(page, "#h-ordem") == [True]
+
+
+def test_ancora_direta(page_at):
+    page = page_at(390, "/#diagnostico")
+    page.wait_for_timeout(500)
+    top = page.evaluate("document.getElementById('diagnostico').getBoundingClientRect().top")
+    assert 0 <= top <= 120, top
