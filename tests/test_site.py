@@ -171,3 +171,36 @@ def test_conversa_final(page_at):
     assert "Sua empresa em ordem. Vamos conversar?" in sec.inner_text().replace("\n", " ")
     assert sec.locator('a[href^="https://wa.me/5521981943536"]').count() == 1
     assert "contato@organizec.com" in sec.inner_text()
+
+
+def test_lista_legivel_em_tela_baixa(page_at):
+    for w, h in ((375, 548), (667, 375), (360, 480)):
+        page = page_at(w, height=h)
+        _fim_da_abertura(page)
+        alturas = page.evaluate("[...document.querySelectorAll('#mesa .t')].map(e=>e.getBoundingClientRect().height)")
+        assert min(alturas) >= 38, (w, h, alturas)
+        assert _visivel(page, "#mesa .t") == [True] * 6, (w, h)
+
+
+def test_botoes_da_abertura_visiveis_com_foco(page_at):
+    page = page_at(390)
+    page.locator(".abertura .cta .btn").focus()
+    page.wait_for_timeout(600)  # transição de .4s
+    assert page.evaluate("+getComputedStyle(document.querySelector('.abertura .cta')).opacity") == 1
+
+
+def test_contorno_de_foco_contrasta(page_at):
+    page = page_at(1280)
+    btn = page.locator("#conversa .btn")
+    btn.focus()
+    page.keyboard.press("Shift+Tab"); page.keyboard.press("Tab")
+    cor = btn.evaluate("e=>getComputedStyle(e).outlineColor")
+    assert cor == "rgb(14, 31, 71)", cor
+    t = page.locator(".topo nav a").first
+    t.focus(); page.keyboard.press("Shift+Tab"); page.keyboard.press("Tab")
+    assert t.evaluate("e=>getComputedStyle(e).outlineColor") == "rgb(34, 220, 180)"
+
+
+def test_nao_promete_app(page_at):
+    page = page_at(1280)
+    assert "pelo celular" not in page.locator("body").inner_text()

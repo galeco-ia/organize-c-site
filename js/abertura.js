@@ -23,6 +23,7 @@
     const W = mesa.clientWidth, H = mesa.clientHeight, n = papeis.length;
     const mw = Math.min(230, W * .46), mh = Math.min(108, H * .2);
     const rh = Math.min(52, (H - 10 * (n - 1)) / n);
+    if (rh < 38) { desligar(); return; } // tela baixa demais: mostra a lista já organizada
     papeis.forEach((e, i) => {
       const t = ease(cl((p - .1 - i * .07) / .22));
       const x0 = Math.min(+e.dataset.x / 100 * (W - mw) * 1.25, W - mw);
@@ -41,14 +42,18 @@
     sec.classList.toggle('mexeu', p > .02);
   }
 
+  function desligar() {
+    root.classList.remove('anima');
+    sec.classList.remove('ordem', 'fim', 'mexeu');
+    papeis.forEach(el => { el.removeAttribute('style'); el.querySelectorAll('.m,.t').forEach(c => c.removeAttribute('style')); });
+  }
+
   let raf = 0;
   const pedir = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; desenhar(); }); };
   addEventListener('scroll', pedir, { passive: true });
   addEventListener('resize', pedir);
   matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', e => {
-    root.classList.toggle('anima', !e.matches);
-    papeis.forEach(el => { el.removeAttribute('style'); el.querySelectorAll('.m,.t').forEach(c => c.removeAttribute('style')); });
-    desenhar();
+    if (e.matches) desligar();
   });
   desenhar();
 }
