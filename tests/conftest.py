@@ -36,6 +36,8 @@ def page_at(browser, base_url):
         # fontes externas não carregam no ambiente de teste
         ctx.route("**/fonts.googleapis.com/**", lambda r: r.abort())
         ctx.route("**/fonts.gstatic.com/**", lambda r: r.abort())
+        # wa.me não é acessível no ambiente de teste: responde localmente
+        ctx.route("https://wa.me/**", lambda r: r.fulfill(status=200, body="ok"))
         ctxs.append(ctx)
         page = ctx.new_page()
         page.errors = []

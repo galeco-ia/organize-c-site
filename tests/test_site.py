@@ -125,3 +125,49 @@ def test_quem_somos_texto(page_at):
     assert "qualquer ramo" in txt and "Mané" in txt
     assert "Toshiba" in txt and "HP" in txt
     assert "Petrobras" not in txt
+
+
+def _texto_wa(href):
+    assert href.startswith("https://wa.me/5521981943536?text="), href
+    return unquote(href.split("?text=", 1)[1])
+
+
+def test_diagnostico_abre_whatsapp(page_at):
+    page = page_at(1280, "/#diagnostico")
+    page.get_by_label("Financeiro em dia", exact=True).check()
+    page.get_by_label("Contas, documentos ou informações estão espalhados").check()
+    with page.expect_popup() as pop:
+        page.locator("#diag-enviar").click()
+    txt = _texto_wa(pop.value.url)
+    assert "Financeiro em dia" in txt
+    assert "Contas, documentos ou informações estão espalhados" in txt
+
+
+def test_diagnostico_exige_escolhas(page_at):
+    page = page_at(1280, "/#diagnostico")
+    popups = []
+    page.on("popup", lambda p: popups.append(p))
+    page.locator("#diag-enviar").click()
+    page.wait_for_timeout(300)
+    assert popups == []
+    assert page.locator("#diag-erro").inner_text() == "Escolha uma opção em cada pergunta."
+    assert page.locator("#diag-erro").is_visible()
+
+
+def test_diagnostico_codifica_texto(page_at):
+    page = page_at(390, "/#diagnostico")
+    msg = page.evaluate(
+        "OC.montarMensagem('Assessoria completa','A empresa está crescendo','Faturamento & caixa?\\nMuito confuso')"
+    )
+    url = page.evaluate("m=>OC.linkWhatsApp(m)", msg)
+    txt = _texto_wa(url)
+    assert "Faturamento & caixa?\nMuito confuso" in txt
+    assert "Assessoria completa" in txt and "A empresa está crescendo" in txt
+
+
+def test_conversa_final(page_at):
+    page = page_at(1280)
+    sec = page.locator("#conversa")
+    assert "Sua empresa em ordem. Vamos conversar?" in sec.inner_text().replace("\n", " ")
+    assert sec.locator('a[href^="https://wa.me/5521981943536"]').count() == 1
+    assert "contato@organizec.com" in sec.inner_text()

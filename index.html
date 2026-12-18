@@ -97,11 +97,43 @@
   </div>
 </section>
 
-<section id="diagnostico" class="band">
-  <div class="wrap"><h2>Comece pelo que mais pesa hoje.</h2></div>
+<section id="diagnostico" class="band diagnostico">
+  <div class="wrap">
+    <div class="diag-txt">
+      <h2>Comece pelo que mais pesa hoje.</h2>
+      <p class="sub">Duas perguntas rápidas. A conversa no WhatsApp já começa pelo que importa para a sua empresa.</p>
+      <p class="nota">Leva menos de um minuto e não precisa de cadastro.</p>
+    </div>
+    <form id="diag" class="diag" novalidate>
+      <fieldset>
+        <legend>Por onde quer começar?</legend>
+        <div class="ops">
+          <label class="op"><input type="radio" name="nivel" value="Financeiro em dia"><span>Financeiro em dia</span></label>
+          <label class="op"><input type="radio" name="nivel" value="Assessoria completa"><span>Assessoria completa</span></label>
+          <label class="op"><input type="radio" name="nivel" value="Ainda não sei"><span>Ainda não sei</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>O que mais pesa hoje?</legend>
+        <div class="ops col">
+          <label class="op"><input type="radio" name="situacao" value="Tenho dificuldade para acompanhar o que entra e o que sai"><span>Tenho dificuldade para acompanhar o que entra e o que sai</span></label>
+          <label class="op"><input type="radio" name="situacao" value="Contas, documentos ou informações estão espalhados"><span>Contas, documentos ou informações estão espalhados</span></label>
+          <label class="op"><input type="radio" name="situacao" value="As tarefas e responsabilidades não estão claras"><span>As tarefas e responsabilidades não estão claras</span></label>
+          <label class="op"><input type="radio" name="situacao" value="Preciso enxergar os números para decidir"><span>Preciso enxergar os números para decidir</span></label>
+          <label class="op"><input type="radio" name="situacao" value="A empresa está crescendo e a gestão precisa acompanhar"><span>A empresa está crescendo e a gestão precisa acompanhar</span></label>
+        </div>
+      </fieldset>
+      <label class="ctx" for="diag-ctx">Quer contar mais alguma coisa? <span>(opcional)</span></label>
+      <textarea id="diag-ctx" rows="3" maxlength="600" placeholder="Ex.: tenho duas lojas e uso três maquininhas"></textarea>
+      <p class="aviso">Não inclua senhas nem dados bancários.</p>
+      <p id="diag-erro" class="erro" role="alert" hidden></p>
+      <a id="diag-enviar" class="btn dark" href="https://wa.me/5521981943536" target="_blank" rel="noopener">Continuar no WhatsApp</a>
+      <p class="aviso">O WhatsApp abre com suas respostas preenchidas. O site não guarda o que você escreveu.</p>
+    </form>
+  </div>
 </section>
 
-<section id="como-funciona" class="band">
+<section id="como-funciona" class="band como">
   <div class="wrap">
     <h2>Como começa</h2>
     <ol class="passos">
@@ -132,9 +164,13 @@
   </div>
 </section>
 
-<section id="conversa" class="band">
-  <div class="wrap"><h2>Sua empresa em ordem. Vamos conversar?</h2>
-    <a class="btn dark" href="https://wa.me/5521981943536" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+<section id="conversa" class="band conversa">
+  <div class="wrap">
+    <h2>Sua empresa em ordem.<br>Vamos conversar?</h2>
+    <div class="contatos">
+      <a class="btn dark" href="https://wa.me/5521981943536?text=Ol%C3%A1%2C%20Organize-c!%20Quero%20conversar%20sobre%20a%20minha%20empresa." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      <p>ou escreva para <a href="mailto:contato@organizec.com">contato@organizec.com</a></p>
+    </div>
   </div>
 </section>
 </main>
@@ -149,6 +185,7 @@
 </footer>
 
 <script src="js/abertura.js" defer></script>
+<script src="js/diagnostico.js" defer></script>
 
 </body>
 </html>

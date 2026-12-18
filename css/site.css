@@ -117,3 +117,34 @@ footer a{color:#fff;text-decoration:none}
 .pessoas figcaption span{display:block;color:#0b7d66;font-weight:700;margin-bottom:6px}
 @media(max-width:900px){.sobre .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.pessoas{gap:14px}.pessoas figcaption{font-size:14px}.pessoas figcaption b{font-size:17px}}
+
+/* diagnóstico */
+.diagnostico .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:start}
+.nota{font-weight:700;color:var(--navy)}
+.diag{background:#fff;border-radius:24px;padding:clamp(22px,3vw,36px);box-shadow:0 30px 60px -40px #0e1f4766}
+.diag fieldset{border:0;margin:0 0 24px;padding:0}
+.diag legend{font-weight:800;font-size:20px;margin-bottom:12px;padding:0}
+.ops{display:flex;flex-wrap:wrap;gap:10px}
+.ops.col{flex-direction:column}
+.op{position:relative;cursor:pointer}
+.op input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.op span{display:flex;align-items:center;min-height:46px;padding:8px 16px;border-radius:12px;border:2px solid #d7dce6;font-weight:600;font-size:15.5px;line-height:1.35;transition:background .15s,border-color .15s}
+.op input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.op input:focus-visible+span{outline:3px solid var(--mint);outline-offset:2px}
+.op:hover span{border-color:var(--navy)}
+.ctx{display:block;font-weight:800;margin-bottom:8px}
+.ctx span{font-weight:600;color:var(--mute)}
+.diag textarea{width:100%;font:500 16px/1.5 Montserrat,sans-serif;color:var(--ink);border:2px solid #d7dce6;border-radius:12px;padding:12px 14px;resize:vertical}
+.diag textarea:focus{outline:3px solid var(--mint);outline-offset:1px;border-color:var(--navy)}
+.aviso{font-size:13.5px;color:var(--mute);margin:8px 0 18px}
+.erro{font-weight:700;color:#b42318;margin:0 0 12px}
+@media(max-width:900px){.diagnostico .wrap{grid-template-columns:minmax(0,1fr)}}
+
+.como{background:#fff}
+.sobre{background:var(--cream)}
+
+/* conversa final */
+.conversa{background:var(--mint);color:var(--navy)}
+.conversa .wrap{display:flex;flex-wrap:wrap;gap:28px 48px;align-items:end;justify-content:space-between}
+.conversa h2{margin:0}
+.contatos p{margin:12px 0 0;font-weight:600}
