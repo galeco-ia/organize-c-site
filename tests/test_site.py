@@ -91,3 +91,37 @@ def test_ancora_direta(page_at):
     page.wait_for_timeout(500)
     top = page.evaluate("document.getElementById('diagnostico').getBoundingClientRect().top")
     assert 0 <= top <= 120, top
+
+
+def test_dois_niveis(page_at):
+    page = page_at(1280)
+    assert page.locator("#servicos h3").all_inner_texts() == ["Financeiro em dia", "Assessoria completa"]
+
+
+def test_passos(page_at):
+    page = page_at(1280)
+    nomes = page.locator("#como-funciona ol > li h3").all_inner_texts()
+    assert [re.sub(r"^\d+\.\s*", "", n) for n in nomes] == ["Conversa", "Organização", "Rotina"]
+
+
+def test_fotos_carregam(page_at):
+    page = page_at(1280)
+    page.locator("#sobre").scroll_into_view_if_needed()
+    page.wait_for_timeout(600)
+    imgs = page.locator("#sobre img")
+    assert imgs.count() == 2
+    alts = [imgs.nth(i).get_attribute("alt") for i in range(2)]
+    assert any("Gabriel Corrêa" in a for a in alts) and any("Adriana Corrêa" in a for a in alts)
+    for i in range(2):
+        el = imgs.nth(i)
+        assert el.get_attribute("width") and el.get_attribute("height")
+        assert el.evaluate("e=>e.complete && e.naturalWidth>0")
+
+
+def test_quem_somos_texto(page_at):
+    page = page_at(1280)
+    txt = page.locator("#sobre").inner_text()
+    assert "Somos donos de empresa também." in txt
+    assert "qualquer ramo" in txt and "Mané" in txt
+    assert "Toshiba" in txt and "HP" in txt
+    assert "Petrobras" not in txt

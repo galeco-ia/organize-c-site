@@ -87,3 +87,33 @@ footer a{color:#fff;text-decoration:none}
   .anima #mesa{height:auto}
   .anima .dica{display:none}
 }
+
+/* serviços */
+.servicos{background:var(--navy);color:#fff}
+.servicos .sub{color:#b8c4dc}
+.niveis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px;margin:48px 0 40px}
+.nivel{border-radius:24px;padding:clamp(26px,3.4vw,40px);border:2px solid #ffffff2e}
+.nivel.completo{background:var(--mint);color:var(--navy);border-color:var(--mint)}
+.nivel>p{font-weight:600;opacity:.85}
+.nivel ul{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:12px;font-weight:600}
+.nivel li{display:flex;gap:12px}
+.nivel li::before{content:"";flex:none;width:10px;height:10px;margin-top:8px;border-radius:3px;background:var(--mint)}
+.nivel.completo li::before{background:var(--navy)}
+
+/* como começa */
+.passos{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.passos li{border-top:6px solid var(--navy);padding-top:22px}
+.passos p{color:var(--mute);font-weight:600;margin:0}
+@media(max-width:760px){.passos{grid-template-columns:minmax(0,1fr)}}
+
+/* quem somos */
+.sobre{background:#fff}
+.sobre .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(36px,5vw,80px);align-items:start}
+.pessoas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.pessoas figure{margin:0}
+.pessoas img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px;background:#d9dce3}
+.pessoas figcaption{margin-top:16px;color:var(--mute);font-weight:600;font-size:15.5px}
+.pessoas figcaption b{display:block;color:var(--navy);font-size:20px;font-weight:800}
+.pessoas figcaption span{display:block;color:#0b7d66;font-weight:700;margin-bottom:6px}
+@media(max-width:900px){.sobre .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.pessoas{gap:14px}.pessoas figcaption{font-size:14px}.pessoas figcaption b{font-size:17px}}
