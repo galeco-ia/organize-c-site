@@ -28,7 +28,8 @@ img{max-width:100%;height:auto;display:block}
 .topo .wrap{display:flex;align-items:center;gap:28px;min-height:var(--hh);padding-inline:max(5vw,16px);max-width:none}
 .logo{display:flex;align-items:center;gap:10px;font:800 22px Montserrat,sans-serif;text-decoration:none;color:#fff;margin-right:auto}
 .logo b{color:var(--mint)}
-.logo svg{width:36px;height:36px;flex:none}
+.logo svg{width:42px;height:42px;flex:none;color:#fff;margin:-4px -4px -4px -6px}
+.logo small{display:block;font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#a9b7d3;margin-top:2px}
 .topo nav{display:flex;gap:26px}
 .topo nav a{font-weight:700;font-size:15px;text-decoration:none;color:#c9d3e8}
 .topo nav a:hover{color:#fff}
@@ -151,3 +152,6 @@ footer a{color:#fff;text-decoration:none}
 .conversa .wrap{display:flex;flex-wrap:wrap;gap:28px 48px;align-items:end;justify-content:space-between}
 .conversa h2{margin:0}
 .contatos p{margin:12px 0 0;font-weight:600}
+/* o título que está saindo não reserva espaço (evita vão no celular) */
+.anima .hl{position:relative}
+.anima .abertura:not(.ordem) #h-ordem,.anima .abertura:not(.ordem) #lead-ordem,.anima .abertura.ordem #h-bagunca,.anima .abertura.ordem #lead-bagunca{position:absolute;inset:0 0 auto 0}

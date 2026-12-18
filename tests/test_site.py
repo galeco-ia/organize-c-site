@@ -34,7 +34,7 @@ def test_sem_rolagem_horizontal(page_at):
 
 def test_links_contato(page_at):
     page = page_at(1280)
-    assert page.locator('a[href^="https://wa.me/5521981943536"]').count() >= 2
+    assert page.locator('a[href^="https://wa.me/5522998579990"]').count() >= 2
     assert page.locator('a[href^="mailto:contato@organizec.com"]').count() >= 1
 
 
@@ -101,7 +101,7 @@ def test_dois_niveis(page_at):
 def test_passos(page_at):
     page = page_at(1280)
     nomes = page.locator("#como-funciona ol > li h3").all_inner_texts()
-    assert [re.sub(r"^\d+\.\s*", "", n) for n in nomes] == ["Conversa", "Organização", "Rotina"]
+    assert [re.sub(r"^\d+\.\s*", "", n) for n in nomes] == ["Diagnóstico", "Implantação", "Acompanhamento"]
 
 
 def test_fotos_carregam(page_at):
@@ -121,26 +121,27 @@ def test_fotos_carregam(page_at):
 def test_quem_somos_texto(page_at):
     page = page_at(1280)
     txt = page.locator("#sobre").inner_text()
-    assert "Somos donos de empresa também." in txt
-    assert "qualquer ramo" in txt and "Mané" in txt
+    assert "Quem cuida do seu financeiro já esteve no seu lugar." in txt
+    assert "Somos donos de empresa também" not in txt
+    assert "Mané" in txt
     assert "Toshiba" in txt and "HP" in txt
     assert "Petrobras" not in txt
 
 
 def _texto_wa(href):
-    assert href.startswith("https://wa.me/5521981943536?text="), href
+    assert href.startswith("https://wa.me/5522998579990?text="), href
     return unquote(href.split("?text=", 1)[1])
 
 
 def test_diagnostico_abre_whatsapp(page_at):
     page = page_at(1280, "/#diagnostico")
     page.get_by_label("Financeiro em dia", exact=True).check()
-    page.get_by_label("Contas, documentos ou informações estão espalhados").check()
+    page.get_by_label("Documentos e informações estão espalhados").check()
     with page.expect_popup() as pop:
         page.locator("#diag-enviar").click()
     txt = _texto_wa(pop.value.url)
     assert "Financeiro em dia" in txt
-    assert "Contas, documentos ou informações estão espalhados" in txt
+    assert "Documentos e informações estão espalhados" in txt
 
 
 def test_diagnostico_exige_escolhas(page_at):
@@ -169,7 +170,7 @@ def test_conversa_final(page_at):
     page = page_at(1280)
     sec = page.locator("#conversa")
     assert "Sua empresa em ordem. Vamos conversar?" in sec.inner_text().replace("\n", " ")
-    assert sec.locator('a[href^="https://wa.me/5521981943536"]').count() == 1
+    assert sec.locator('a[href^="https://wa.me/5522998579990"]').count() == 1
     assert "contato@organizec.com" in sec.inner_text()
 
 
@@ -204,3 +205,16 @@ def test_contorno_de_foco_contrasta(page_at):
 def test_nao_promete_app(page_at):
     page = page_at(1280)
     assert "pelo celular" not in page.locator("body").inner_text()
+
+
+def test_whatsapp_novo(page_at):
+    page = page_at(1280)
+    html = page.content()
+    assert "5521981943536" not in html and "98194-3536" not in html
+    assert "(22) 99857-9990" in page.locator("footer").inner_text()
+
+
+def test_logo_oficial(page_at):
+    page = page_at(1280)
+    assert page.locator(".topo .logo svg .marca-c").count() == 1
+    assert page.locator(".topo .logo svg .marca-barras line").count() == 3

@@ -35,7 +35,7 @@ A referência de tom e visual é o vídeo de marketing exibido na TV de uma acad
 - Hospedagem: GitHub Pages servindo a raiz da branch `main`, com `CNAME` = organizec.com e `.nojekyll`. Site estático, sem build.
 - Manter os arquivos existentes: `CNAME`, `.nojekyll`, `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `organize-c-mark.png` (marca), `og-image.png`, `robots.txt`, `sitemap.xml`.
 - Manter metadados de SEO/compartilhamento do site atual (canonical, Open Graph, twitter card), atualizando título/descrição ao novo texto.
-- Contatos reais: WhatsApp `wa.me/5521981943536`; e-mail contato@organizec.com.
+- Contatos reais: WhatsApp comercial `wa.me/5522998579990` ((22) 99857-9990; o número antigo era pessoal); e-mail contato@organizec.com.
 - Português do Brasil.
 - Funcionar bem no celular (a maior parte do público vai chegar pelo celular, inclusive via QR code do vídeo).
 - Publicar na `main` (= ir ao ar) só com o "pode publicar" do Gabriel.

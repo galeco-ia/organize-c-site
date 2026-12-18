@@ -1,6 +1,6 @@
 // Diagnóstico: monta a mensagem e abre o WhatsApp com as respostas. Nada é enviado ao site.
 {
-  const NUMERO = '5521981943536';
+  const NUMERO = '5522998579990';
 
   function montarMensagem(nivel, situacao, contexto) {
     const linhas = [
