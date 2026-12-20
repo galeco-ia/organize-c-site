@@ -121,9 +121,10 @@ def test_fotos_carregam(page_at):
 def test_quem_somos_texto(page_at):
     page = page_at(1280)
     txt = page.locator("#sobre").inner_text()
-    assert "Quem cuida do seu financeiro já esteve no seu lugar." in txt
+    assert page.locator("#sobre h2").inner_text() == "Quem somos"
+    assert "A Organize-c nasceu dentro de um restaurante." in txt
     assert "Somos donos de empresa também" not in txt
-    assert "Mané" not in txt and "nosso próprio restaurante" in txt
+    assert "Mané" not in txt and "Sócia, operações" in txt
     assert "Toshiba" in txt and "HP" in txt
     assert "Petrobras" not in txt
 
