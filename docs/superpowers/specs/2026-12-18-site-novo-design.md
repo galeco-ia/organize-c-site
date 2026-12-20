@@ -80,9 +80,9 @@ A referência de tom e visual é o vídeo de marketing exibido na TV de uma acad
 
 Pode citar os dois pelo nome, com foto (fotos enviadas: Gabriel em P&B fundo escuro; Adriana colorida fundo claro). Fonte: currículos enviados em 2026-12-18. Usar só os fatos abaixo; nada de telefone, endereço ou e-mail pessoal.
 
-- **Gabriel Corrêa** — comercial, marketing e tecnologia da Organize-c. Empreendedor desde 2014: fundou e geriu empresas de serviços industriais e tecnologia (Rope Tech 2014–2021, sócio da Net Trends 2021–2024, Akanto Offshore 2024–2026), na linha de frente de operação, compras, documentação e relacionamento com clientes; sócio do restaurante Mané. Cursa Administração.
-- **Adriana Corrêa** — operação da Organize-c. Mais de 20 anos em operações e melhoria de processos; Gerente Geral de Compras (All Nations), Country Sales Manager (Toshiba), passagens por HP e EDS, cinco anos em Buenos Aires. Bacharel em Administração, pós-graduada em Gestão Estratégica e Qualidade. De 2022 a 2025 empreendeu no restaurante Mané.
-- Pode contar que a experiência de dono vem também do restaurante (Mané), desde que o texto deixe claro que a Organize-c atende qualquer setor.
+- **Gabriel Corrêa** — comercial, marketing e tecnologia da Organize-c. Empreendedor desde 2014: fundou e geriu empresas de serviços industriais e tecnologia (Rope Tech 2014–2021, sócio da Net Trends 2021–2024, Akanto Offshore 2024–2026), na linha de frente de operação, compras, documentação e relacionamento com clientes; sócio de um restaurante. Cursa Administração.
+- **Adriana Corrêa** — operação da Organize-c. Mais de 20 anos em operações e melhoria de processos; Gerente Geral de Compras (All Nations), Country Sales Manager (Toshiba), passagens por HP e EDS, cinco anos em Buenos Aires. Bacharel em Administração, pós-graduada em Gestão Estratégica e Qualidade. De 2022 a 2025 empreendeu num restaurante.
+- Pode contar que a experiência de dono vem também de um restaurante (sem citar o nome, pedido do Gabriel em 2026-12-20), desde que o texto deixe claro que a Organize-c atende qualquer setor.
 
 Rascunho proposto pelo Claude:
 > **Somos donos de empresa também.** A Organize-c nasceu de quem viveu a bagunça do outro lado do balcão. Tocando nossas próprias empresas — de serviços industriais a um restaurante, o Mané — a gente sentiu na pele o que é fechar o mês com boleto, extrato e maquininha espalhados pela mesa. Hoje levamos esse método para empresas de qualquer ramo.

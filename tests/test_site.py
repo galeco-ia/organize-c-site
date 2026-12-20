@@ -123,7 +123,7 @@ def test_quem_somos_texto(page_at):
     txt = page.locator("#sobre").inner_text()
     assert "Quem cuida do seu financeiro já esteve no seu lugar." in txt
     assert "Somos donos de empresa também" not in txt
-    assert "Mané" in txt
+    assert "Mané" not in txt and "nosso próprio restaurante" in txt
     assert "Toshiba" in txt and "HP" in txt
     assert "Petrobras" not in txt
 
