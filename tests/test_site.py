@@ -126,6 +126,8 @@ def test_quem_somos_texto(page_at):
     assert "Somos donos de empresa também" not in txt
     assert "Mané" not in txt and "Sócia, operações" in txt
     assert "Toshiba" in txt and "HP" in txt
+    assert "experiência internacional" in txt and "Buenos Aires" not in txt
+    assert "olhar de quem também é dono" not in txt
     assert "Petrobras" not in txt
 
 
